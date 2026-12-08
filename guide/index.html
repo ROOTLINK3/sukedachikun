@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>利用ガイド｜sukedachikun</title>
+<meta name="description" content="sukedachikun の使い方。相談の受付から完了まで、様式の入力、体験版、お申し込み。">
+<link rel="icon" href="img/hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* LPと同じ深い緑×ベージュの2色。冊子のように章ごとに区切り、画面写真は「PCの枠」「スマホの枠」に入れて見せる */
+:root{
+  --bg:#fcfaf4; --surface:#ffffff; --ink:#1f2a24; --muted:#5a5245; --line:#e6dcc4;
+  --green:#1f3b33; --beige:#eadfc3; --beige-soft:#f3efe4;
+  --deep:#1f3b33; --on-deep:#fcfaf4; --on-deep-muted:#cfd9d3; --gold:#dcbb62;
+  --mine:#1f3b33; --theirs:#b9873a; --both:#8a8a7a;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans CJK JP","Noto Sans JP",sans-serif;
+  --body:"Noto Sans JP","Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#122a24; --surface:#1a352e; --ink:#f3efe4; --muted:#cfc6b0; --line:#2d4a41;
+  --green:#a9cbbd; --beige:#3a4a3f; --beige-soft:#18302a; --deep:#0c221c; --gold:#e6c873;
+  --mine:#a9cbbd; --theirs:#e0b46a; --both:#9a9a8a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#122a24; --surface:#1a352e; --ink:#f3efe4; --muted:#cfc6b0; --line:#2d4a41;
+  --green:#a9cbbd; --beige:#3a4a3f; --beige-soft:#18302a; --deep:#0c221c; --gold:#e6c873;
+  --mine:#a9cbbd; --theirs:#e0b46a; --both:#9a9a8a; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.85}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.4}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:900;color:var(--green)}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+img{display:block;max-width:100%;height:auto}
+.sub{color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted)}
+.chap{padding-block:64px;border-top:1px solid var(--line);display:grid;gap:22px}
+.chap > .wrap{display:grid;gap:22px}
+.no{font-family:var(--display);font-weight:900;color:var(--muted);letter-spacing:.14em;font-size:.85rem}
+.pic{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+
+/* 表紙 */
+.cover{background:var(--deep);color:var(--on-deep);padding-block:72px 64px}
+.cover .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.cover .t{display:grid;gap:18px;min-width:0}
+.cover h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:900;color:var(--gold)}
+.cover .brand{font-family:var(--display);font-weight:900;letter-spacing:.06em;color:var(--on-deep-muted)}
+.cover .lead{font-family:var(--display);font-weight:700;font-size:1.25rem}
+.cover .meta{color:var(--on-deep-muted);font-size:.9rem}
+.cover img{max-width:380px;justify-self:center}
+
+/* 目次 */
+.toc ol{margin:0;padding:0;list-style:none;display:grid;gap:2px;counter-reset:t}
+.toc li a{display:grid;grid-template-columns:3em 1fr;gap:12px;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:700}
+.toc li a:hover{background:var(--beige-soft)}
+.toc li a span{color:var(--muted)}
+
+/* 趣旨 */
+.purpose{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.purpose .t{display:grid;gap:14px;min-width:0}
+.big{font-family:var(--display);font-weight:900;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.5}
+
+/* できること */
+.cando{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cando div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:6px;align-content:start;min-width:0}
+.cando b{font-family:var(--display);color:var(--green)}
+.cando p{font-size:.92rem;color:var(--muted)}
+
+/* 導線 */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.flow li{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--both);border-radius:12px;padding:12px 12px 14px;display:grid;gap:4px;align-content:start;min-width:0}
+.flow li.mine{border-top-color:var(--mine)} .flow li.theirs{border-top-color:var(--theirs)}
+.flow .n{font-size:.75rem;color:var(--muted);font-family:var(--display);font-weight:700}
+.flow b{font-family:var(--display);font-size:1.05rem}
+.flow p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.88rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:14px;height:5px;margin-right:6px;vertical-align:middle;background:var(--both)}
+.legend .m::before{background:var(--mine)} .legend .c::before{background:var(--theirs)}
+
+/* 手順 */
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start;padding-block:22px;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:0}
+.step .t{display:grid;gap:10px;min-width:0}
+.step .k{display:inline-block;font-family:var(--display);font-weight:900;font-size:.8rem;letter-spacing:.08em;padding:2px 10px;border-radius:999px;justify-self:start}
+.k.m{background:var(--mine);color:var(--bg)} .k.c{background:var(--theirs);color:#1f1608}
+.step ol,.step ul{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.shots{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.pc{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);min-width:0}
+.pc::before{content:"";display:block;height:18px;background:var(--beige-soft);border-bottom:1px solid var(--line);
+  background-image:radial-gradient(circle at 10px 9px,#d98b7a 3.5px,transparent 4px),radial-gradient(circle at 24px 9px,#e0c06a 3.5px,transparent 4px),radial-gradient(circle at 38px 9px,#8fbf86 3.5px,transparent 4px)}
+.phone{width:240px;flex:0 0 auto;border:7px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--surface)}
+.phone img{width:100%}
+.phone.tall{max-height:520px} .phone.tall img{object-fit:cover;object-position:top}
+
+/* 体験版・申込み */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;display:grid;gap:12px}
+.box.deep{background:var(--deep);color:var(--on-deep);border:0}
+.box.deep h3{color:var(--gold)}
+.box.deep p,.box.deep li{color:var(--on-deep-muted)}
+.box ul,.box ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.apply{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.apply img{width:170px;border-radius:10px;background:#fff;padding:6px}
+.url{font-family:ui-monospace,Menlo,monospace;font-size:.95rem;word-break:break-all;background:var(--beige-soft);padding:6px 10px;border-radius:8px;user-select:all}
+.todo{border:2px dashed var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:.88rem}
+dl.co{display:grid;grid-template-columns:8em 1fr;gap:8px 16px;margin:0}
+dl.co dt{color:var(--muted)} dl.co dd{margin:0;min-width:0}
+footer{padding-block:28px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--muted)}
+a{color:var(--green)}
+
+@media (max-width:760px){
+  .cover .wrap,.purpose,.step,.apply{grid-template-columns:1fr}
+  .cover img{max-width:240px;order:-1}
+  .cando{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .shots{flex-direction:column;align-items:center}
+  dl.co{grid-template-columns:1fr}
+}
+@media print{ .chap{break-before:page} .step{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <div class="t">
+      <p class="brand">sukedachikun</p>
+      <h1>利用ガイド</h1>
+      <p class="lead">相談から完了まで、ひとつの流れで。<br>行政書士の補助者、sukedachikun。</p>
+      <p class="meta">体験版　2026年12月版　／　株式会社MEIZEN</p>
+    </div>
+    <img src="img/hero.png" alt="刀を構えた侍姿のハムスター、sukedachikun">
+  </div>
+</header>
+
+<section class="chap toc"><div class="wrap">
+  <p class="no">CONTENTS</p>
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#purpose"><span>1</span>sukedachikunとは</a></li>
+    <li><a href="#cando"><span>2</span>できること一覧</a></li>
+    <li><a href="#flow"><span>3</span>相談から完了までの流れ</a></li>
+    <li><a href="#howto"><span>4</span>使い方（相談から完了まで）</a></li>
+    <li><a href="#work"><span>5</span>実務を始めよう（様式の入力）</a></li>
+    <li><a href="#trial"><span>6</span>体験版について</a></li>
+    <li><a href="#apply"><span>7</span>お申し込み</a></li>
+    <li><a href="#company"><span>8</span>提供事業者</a></li>
+  </ol>
+</div></section>
+
+<section class="chap" id="purpose"><div class="wrap">
+  <p class="no">1</p>
+  <h2>sukedachikunとは</h2>
+  <div class="purpose">
+    <div class="t">
+      <p class="big">書士は、専門に。<br>事務の流れは、sukedachikunが引き受けます。</p>
+      <p>相談に乗り、判断し、書類を仕上げる。行政書士の仕事の芯はそこにあります。見積、請書、委任状、書類の催促、進み具合の連絡、請求と入金の確認。その周りの事務の流れを、sukedachikunがひとつの道にまとめます。</p>
+      <p>補助者のいない事務所では補助者の代わりに。補助者のいる事務所では、補助者の助けに。業務が進み、新しい分野にも取り組める時間をつくることが、sukedachikunの役目です。</p>
+    </div>
+    <div class="pic"><img src="img/scene1.jpg" alt="ノートPCの前で話す書士と補助者、机の上のハムキャラ"></div>
+  </div>
+</div></section>
+
+<section class="chap" id="cando"><div class="wrap">
+  <p class="no">2</p>
+  <h2>できること一覧</h2>
+  <div class="cando">
+    <div><b>相談の受付</b><p>事務所ごとの相談リンクを、ホームページ・SNS・チラシのQRに置くだけ。ログイン不要で相談が届きます。</p></div>
+    <div><b>回答・見積</b><p>回答文、見積（報酬と実費を分けて）、用意してほしい書類を、まとめて返せます。</p></div>
+    <div><b>申込み</b><p>依頼者は回答ページから申し込めます。様式の入力画面に、分かる範囲で入れてもらうこともできます。</p></div>
+    <div><b>受任・請書・委任状</b><p>受任と同時に請書・委任状を送り、受け取りまで記録します。</p></div>
+    <div><b>書類のやり取り</b><p>依頼者はPDF・写真で書類を送れます。届いた書類は事務所のPCに保存します。</p></div>
+    <div><b>必要書類のチェック</b><p>事務所の中だけで使う必要書類のチェックリスト。集まり具合がひと目で分かります。</p></div>
+    <div><b>請求・入金・領収書</b><p>請求書を送り、入金を確かめたら、そのまま領収書も送れます。</p></div>
+    <div><b>進み具合の見える化</b><p>相談から完了までの10段。事務所の画面にも、依頼者のスマホにも、同じ「今ここ」。</p></div>
+    <div><b>様式入力・書類作成</b><p>申請様式に入力して、PDF・Excel・Word、電子申請用のCSV・XMLを作れます。</p></div>
+    <div><b>全案件の見渡し</b><p>ホーム画面に全案件が一列に。「こちらの番」「相手待ち」「届いたもの」が分かります。</p></div>
+    <div><b>補助者も一緒に</b><p>同じ事務所の書士・補助者を招待すれば、全員で同じ案件を見られます。</p></div>
+    <div><b>情報は手元に</b><p>相談の中身は暗号化して14日で消去。書類と記録は事務所のPCに残ります。</p></div>
+  </div>
+</div></section>
+
+<section class="chap" id="flow"><div class="wrap">
+  <p class="no">3</p>
+  <h2>相談から完了までの流れ</h2>
+  <p class="sub">案件は、次の10段を順に進みます。今どの段にいるかは、事務所の画面と依頼者のページの両方に出ます。</p>
+  <ol class="flow">
+    <li class="theirs"><span class="n">1</span><b>相談</b><p>依頼者が相談リンクから送る</p></li>
+    <li class="mine"><span class="n">2</span><b>回答・見積</b><p>書士が回答・見積・必要書類を返す</p></li>
+    <li class="theirs"><span class="n">3</span><b>申込み</b><p>依頼者が回答ページで申し込む</p></li>
+    <li class="mine"><span class="n">4</span><b>受任</b><p>書士が案件名を付けて受任する</p></li>
+    <li class="both"><span class="n">5</span><b>請書</b><p>書士が送り、依頼者が受け取る</p></li>
+    <li class="both"><span class="n">6</span><b>委任状</b><p>書士が送り、依頼者が署名・押印して返す</p></li>
+    <li class="mine"><span class="n">7</span><b>申請</b><p>書士が申請し、許可までを記録する</p></li>
+    <li class="mine"><span class="n">8</span><b>請求</b><p>書士が請求書を送る</p></li>
+    <li class="mine"><span class="n">9</span><b>入金</b><p>入金を確かめ、領収書を送る</p></li>
+    <li class="mine"><span class="n">10</span><b>完了</b><p>記録をCSVで保存して、案件を閉じる</p></li>
+  </ol>
+  <div class="legend"><span class="m">事務所が動く</span><span class="c">依頼者が動く</span><span>やり取り</span></div>
+  <p class="note">電話や来所で受けた依頼は、相談を通さずに「新しい案件を作る」から始められます（4段目の受任から）。</p>
+</div></section>
+
+<section class="chap" id="howto"><div class="wrap">
+  <p class="no">4</p>
+  <h2>使い方（相談から完了まで）</h2>
+  <p class="sub">画面の写真は、架空のデータで操作したものです。</p>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>4-1　ログインする</h3>
+      <p>招待メールのリンクからパスワードを決めたら、次からはメールアドレスとパスワードでログインします。</p>
+      <p class="note">最初に一度、書類の「保存先」になる事務所PCのフォルダを選びます（画面の「保存先（変える）」から）。以後、作った書類や届いた書類はそのフォルダに入ります。</p></div>
+    <div class="pc"><img src="img/login.jpg" alt="ログイン画面"></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k c">依頼者</span><h3>4-2　相談が届く</h3>
+      <p>依頼者は、事務所の相談リンクを開いて、名前・連絡先・相談の項目と内容を書き、見積の希望を選んで送ります。ログインは要りません。</p>
+      <p class="note">相談リンクは、受付箱の画面に出ている「相談フォームのリンク」です。ホームページやSNS、チラシのQRに置いてください。</p></div>
+    <div class="shots"><div class="phone tall"><img src="img/c_form.jpg" alt="スマホの相談フォーム"></div><div class="phone tall"><img src="img/c_done.jpg" alt="送信後の画面"></div></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>4-3　ホームで見渡す</h3>
+      <p>ログインすると、まずホーム画面。上の4つの箱で「新着の相談」「こちらの番」「相手待ち」「届いたもの」の数が分かり、下の一覧に全部の案件が並びます。</p>
+      <p>行を押すと、その案件の画面に入ります。</p></div>
+    <div class="pc"><img src="img/home.jpg" alt="ホーム画面"></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>4-4　回答・見積を送る</h3>
+      <ol><li>相談の内容を読む</li><li>回答文を書く</li><li>見積を入れる（報酬と実費を分けて）</li><li>用意してほしい書類にチェックを付ける</li><li>「回答を送る」</li></ol>
+      <p class="note">依頼者に、回答ページのリンクがメールで届きます。</p></div>
+    <div class="shots" style="flex-direction:column"><div class="pc"><img src="img/consult.jpg" alt="届いた相談の画面"></div><div class="pc"><img src="img/reply.jpg" alt="回答・見積を入れる画面"></div></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k c">依頼者</span><h3>4-5　回答を見て申し込む</h3>
+      <p>依頼者は、メールのリンクから回答ページを開きます。回答・見積・用意する書類を確かめて、「申し込む」か「面談を希望する」を選びます。</p>
+      <p class="note">ページの上には、今どこまで進んでいるかが出ています。</p></div>
+    <div class="shots"><div class="phone tall"><img src="img/c_reply.jpg" alt="回答ページ"></div><div class="phone tall"><img src="img/c_reply2.jpg" alt="申し込むボタン"></div></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>4-6　受任して、請書・委任状を送る</h3>
+      <p>申込みが届いたら、案件名を付けて受任します。請書・委任状を付けていれば、受任と同時に依頼者へ送られます。</p>
+      <p>案件の画面では、段ごとのボタン（請書・委任状・申請・請求・入金）で進め、必要書類のチェックリストで集まり具合を確かめます。</p></div>
+    <div class="pc"><img src="img/case.jpg" alt="案件の画面"></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k c">依頼者</span><h3>4-7　依頼者のページで進み具合と書類</h3>
+      <p>受任のあとも、依頼者は同じページで進み具合を確かめ、書類をPDF・写真で送れます。進み具合の記録は、CSVで保存することもできます。</p>
+      <p class="note">「今どうなってますか？」の電話が要らなくなります。</p></div>
+    <div class="shots"><div class="phone"><img src="img/c_progress_top.jpg" alt="進み具合の帯"></div><div class="phone tall"><img src="img/c_progress2.jpg" alt="書類を送る欄と記録"></div></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>4-8　申請・請求・入金・完了</h3>
+      <ul><li><b>申請</b>：申請したら記録し、許可が下りたらもう一度記録</li><li><b>請求</b>：請求書のPDFを付けて送る</li><li><b>入金</b>：入金を確かめたら、領収書も一緒に送れる</li><li><b>完了</b>：進み具合をCSVで事務所に保存して、案件の記録を消す</li></ul>
+      <p class="note">どれも案件の画面のボタンから。依頼者にはメールで知らせが届きます。</p></div>
+    <div class="pc"><img src="img/case.jpg" alt="案件の画面の段ごとのボタン"></div>
+  </div>
+
+</div></section>
+
+<section class="chap" id="work"><div class="wrap">
+  <p class="no">5</p>
+  <h2>実務を始めよう（様式の入力）</h2>
+  <p class="sub">ここからは、申請書を作る実務です。例として「農地法第5条 許可申請書（福岡県）」の画面で、入力から書類ができるまでを順に見ていきます。どの様式も、流れは同じです。</p>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>5-1　様式を選ぶ</h3>
+      <p>上のメニューの「業務を始める」を開き、分野の見出しか検索で様式を探して「入力する」を押します。</p>
+      <p>依頼者が申込みのときに入力した内容は、同じ画面の「申込みの一覧」から、その内容が入った状態で開けます。</p></div>
+    <div class="pc"><img src="img/start.jpg" alt="業務を始める画面"></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>5-2　案件名を付けて、上から入力する</h3>
+      <ol><li>最初に「案件名」を入れる（保存するファイルの名前になります）</li><li>申請日・当事者から、画面の上から順に入れる</li><li>「必須」の付いた欄だけは、必ず入れる</li></ol>
+      <p class="note">欄の下の小さな文字が、書き方のヒントです。日付は和暦に直して書き込まれます。</p></div>
+    <div class="pc"><img src="img/n_top.jpg" alt="案件名と当事者を入力した画面"></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>5-3　表の欄は、1行に1件ずつ</h3>
+      <p>土地や当事者のように何件も並ぶ欄は、1行に1件ずつ入れ、足りなければ「＋土地を追加」で行を増やします。</p>
+      <ul><li>上の行と同じ値は「〃」と入れればそのまま書き込まれる</li><li>面積の合計と、田・畑の内訳は自動で計算される</li><li>余った行には「以下余白」が自動で入る</li></ul></div>
+    <div class="pc"><img src="img/n_land.jpg" alt="土地の表に2筆を入力した画面"></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>5-4　途中でやめるときは「保存」</h3>
+      <p>入力した内容は、sukedachikunには残りません。途中でやめるときは「保存」を押すと、事務所PCの保存先フォルダに「案件名_業務_入力内容.xlsx」が入ります。</p>
+      <p>続きをするときは「続きを開く」（またはExcelの読み込み）で、同じ案件名のファイルを呼び戻せます。</p>
+      <p class="note">最初の1回だけ、「保存先フォルダを選ぶ」で事務所PCのフォルダを決めます。</p></div>
+    <div class="pc"><img src="img/n_top.jpg" alt="保存ボタンと保存先フォルダを選ぶリンク" style="object-fit:cover;object-position:top;aspect-ratio:1400/460;width:100%"></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>5-5　「入力をチェックして書類を作る」</h3>
+      <p>入れ終わったら、画面の下の「入力をチェックしてWordを作る」を押します。</p>
+      <ul><li><b>入れ忘れがあるとき</b>：その欄が赤くなり、一番下に「入力の誤り」の一覧が出る。一覧の行を押すと、その欄に飛べる</li><li><b>誤りがないとき</b>：記入済みの申請書（Word）、委任状、計画書、「入力内容.xlsx」がまとめてZIPでできる</li></ul>
+      <p class="note">できたWordは開いて、最後の確認・手直しができます。</p></div>
+    <div class="shots" style="flex-direction:column"><div class="pc"><img src="img/n_err_top.jpg" alt="入れ忘れの欄が赤くなった画面"></div><div class="pc"><img src="img/n_err_list.jpg" alt="入力の誤りの一覧"></div></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>5-6　電子申請のファイルも同じ手順で</h3>
+      <p>電子申請の業務は、書類の代わりに、申請システムに取り込むファイルを作ります。</p>
+      <ul><li><b>在留（技術・人文知識・国際業務）</b>：在留申請オンラインシステムの一括申請用CSV。同じ会社の社員をまとめて入力できる</li><li><b>建設業の決算変更届</b>：JCIPの「申請・届出データ取込」用のXML。作ったXMLを読み込めば、続きから直せる</li></ul></div>
+    <div class="shots" style="flex-direction:column"><div class="pc"><img src="img/ikkatsu.jpg" alt="在留の電子申請用ファイルを作る画面"></div><div class="pc"><img src="img/jcip.jpg" alt="JCIPに取り込むファイルを作る画面"></div></div>
+  </div>
+
+  <div class="step">
+    <div class="t"><span class="k m">事務所</span><h3>5-7　相談を通さない依頼</h3>
+      <p>電話や来所で受けた依頼は、「＋ 新しい案件を作る」から。案件名・業務・依頼者のメールアドレスを入れれば、受任から流れに乗せられます。</p></div>
+    <div class="pc"><img src="img/new_case.jpg" alt="新しい案件を作る画面"></div>
+  </div>
+</div></section>
+
+<section class="chap" id="trial"><div class="wrap">
+  <p class="no">6</p>
+  <h2>体験版について</h2>
+  <div class="box deep">
+    <h3>30日間、無料でお試しいただけます</h3>
+    <ul>
+      <li>カードの登録はいりません。試用期間が終わっても、勝手に料金はかかりません。</li>
+      <li>まずは架空のデータでお試しください。そのまま実際の案件に移って使い続けられます。</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>よく扱う業務を2つ、こちらで用意してお渡しします</h3>
+    <p>お申し込みのあと、今の業務をお聞きして、主に扱っておられる業務を2つ、sukedachikunに組み込んでお渡しします。こちらで行う作業なので、もちろん無償です。</p>
+  </div>
+  <div class="box">
+    <h3>開発へのご協力のお願い</h3>
+    <p>体験版は、開発にご協力いただく形でお渡しします。使ってみて気づいたことや、持ち込んでいただいた様式は、sukedachikunの改良と、全国の書士の皆さんの様式の棚に活かされます。依頼者の入力データは使いません。</p>
+    <p>お試しのあと、簡単なアンケートで感想をお聞かせください。</p>
+  </div>
+</div></section>
+
+<section class="chap" id="apply"><div class="wrap">
+  <p class="no">7</p>
+  <h2>お申し込み</h2>
+  <div class="box apply">
+    <div style="display:grid;gap:12px;min-width:0">
+      <ol>
+        <li>下のリンク（またはQRコード）から申込みフォームを開き、事務所名・所在地・代表者・登録番号・メールアドレスを入れる</li>
+        <li>届いた確認メールのリンクを押す</li>
+        <li>招待メールからパスワードを決めて、ログイン</li>
+      </ol>
+      <p class="url">https://sukedachikun-app.onrender.com/apply</p>
+    </div>
+    <img src="img/qr_apply.png" alt="申込みフォームのQRコード">
+  </div>
+  <div class="pc"><img src="img/apply.jpg" alt="申込みフォームの画面"></div>
+</div></section>
+
+<section class="chap" id="company"><div class="wrap">
+  <p class="no">8</p>
+  <h2>提供事業者</h2>
+  <div class="box">
+    <dl class="co">
+      <dt>サービス名</dt><dd>sukedachikun（すけだちくん）</dd>
+      <dt>運営会社</dt><dd>株式会社MEIZEN</dd>
+      <dt>所在地</dt><dd>福岡県福岡市中央区天神1丁目9-17 福岡天神フコク生命ビル15階</dd>
+      <dt>電話</dt><dd>050-3629-1823</dd>
+      <dt>メール</dt><dd>consul@meizen.biz</dd>
+      <dt>ホームページ</dt><dd><a href="https://meizen.biz">https://meizen.biz</a></dd>
+    </dl>
+  </div>
+</div></section>
+
+<footer><div class="wrap">sukedachikun 利用ガイド　／　運営会社：株式会社MEIZEN　／　<a href="../">sukedachikun のトップ</a>　／　<a href="../terms.html">利用規約・個人情報の取り扱い</a></div></footer>
+
+</body>
+</html>
